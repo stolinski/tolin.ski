@@ -24,6 +24,6 @@ There are many of these out there, but this one is mine. Many of these things ar
 * Svelte 5
 * Svelte Kit
 
-## TODO
+## What's next
 
 I will do a write up at some point on how I built this and what the math is behind the code, but for now just give it a try.

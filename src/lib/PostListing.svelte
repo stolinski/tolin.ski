@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Post } from '$types/types';
+	import { formatReadableDate, toIsoDate } from '$utils/seo';
 	import Excerpt from './Excerpt.svelte';
 	import PostTags from './PostTags.svelte';
 	const { post }: { post: Post } = $props();
@@ -10,9 +11,11 @@
 		<a href="/{post.category}/{post.slug}">{post.title}</a>
 	</h2>
 	<p class="post-meta fs-xs">
-		<time>{post.date}</time>
+		<time datetime={toIsoDate(post.date)}>{formatReadableDate(post.date)}</time>
 	</p>
-	<Excerpt slug={post.slug} excerpt={post.excerpt} view="LIST" />
+	{#if post.excerpt}
+		<Excerpt slug={post.slug} excerpt={post.excerpt} view="LIST" />
+	{/if}
 	<PostTags slug={post.slug} tags={post.tags} />
 </article>
 

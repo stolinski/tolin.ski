@@ -166,16 +166,26 @@ for (const html_path of await find_html(OUTPUT_DIR)) {
 	count++;
 }
 
-// The worker only serves assets it saw at build time, so route /og/* straight to
-// static assets. Pages caps rules at 100; the adapter already fills that, so the
-// last exclude gives up its slot (that path still works through the worker).
+// The worker only serves assets it saw at build time, so route static assets
+// and machine-readable endpoints straight to Cloudflare's CDN.
 const ROUTES_PATH = join(OUTPUT_DIR, '_routes.json');
 const ROUTES_LIMIT = 100;
+const PINNED_EXCLUDES = [
+	'/og/*',
+	'/robots.txt',
+	'/sitemap.xml',
+	'/rss.xml',
+	'/llms.txt',
+	'/llms-full.txt',
+	'/favicon.svg',
+];
 const routes = JSON.parse(await readFile(ROUTES_PATH, 'utf8'));
-if (!routes.exclude.includes('/og/*')) {
-	routes.exclude.unshift('/og/*');
-	while (routes.include.length + routes.exclude.length > ROUTES_LIMIT) routes.exclude.pop();
-	await writeFile(ROUTES_PATH, JSON.stringify(routes, null, '\t'));
+for (const path of PINNED_EXCLUDES.toReversed()) {
+	const existingIndex = routes.exclude.indexOf(path);
+	if (existingIndex !== -1) routes.exclude.splice(existingIndex, 1);
+	routes.exclude.unshift(path);
 }
+while (routes.include.length + routes.exclude.length > ROUTES_LIMIT) routes.exclude.pop();
+await writeFile(ROUTES_PATH, JSON.stringify(routes, null, '\t'));
 
 console.log(`og-images: wrote ${count} cards to ${join(OUTPUT_DIR, 'og')}`);

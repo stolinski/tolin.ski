@@ -1,6 +1,9 @@
 @font-face {
 	font-family: 'wake';
-	src: url('/newake.otf') format('opentype');
+	src:
+		url('/newake.woff2') format('woff2'),
+		url('/newake.otf') format('opentype');
+	font-display: swap;
 }
 
 ::view-transition-group(root) {
@@ -294,4 +297,23 @@ body {
 	width: 100%;
 	border: none;
 	border-top: 1px solid color-mix(in oklab, var(--fg), transparent 82%);
+}
+
+.post-content :where(table) {
+	display: block;
+	overflow-x: auto;
+	border-collapse: collapse;
+	width: 100%;
+	font-size: 0.9em;
+}
+
+.post-content :where(th, td) {
+	text-align: left;
+	padding: var(--pad-xs) var(--pad-s);
+	border-bottom: 1px solid color-mix(in oklab, var(--fg), transparent 86%);
+}
+
+.post-content :where(th) {
+	font-weight: 700;
+	border-bottom-color: color-mix(in oklab, var(--fg), transparent 72%);
 }

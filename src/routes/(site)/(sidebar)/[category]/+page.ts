@@ -1,15 +1,12 @@
-import { desluggify } from '@drop-in/tools';
-import { get_all_posts, get_all_posts_in_category } from '$/lib/data/posts';
+import type { Component } from 'svelte';
 
-export const load = async function ({ params }) {
-	const category = await import(`$/categories/${params.category}.md`);
-
-	const name = desluggify(params.category);
+export const load = async function ({ data, params }) {
+	const category = (await import(`$/categories/${params.category}.md`)) as {
+		default: Component;
+	};
 
 	return {
-		title: name,
-		category: name,
+		...data,
 		content: category.default,
-		posts: get_all_posts_in_category(params.category),
 	};
 };

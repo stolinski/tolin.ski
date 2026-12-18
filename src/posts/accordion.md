@@ -33,7 +33,7 @@ max-block-size === max-height. Well.. kinda, it's the logical property version o
 
 ___
 
-## Animate According with JavaScript via View Transitions
+## Animate Accordion with JavaScript via View Transitions
 
 Woof, no wonder we reach for JS frameworks. It's not too crazy but it's a lot of JS just to animate an accordion. Remember `.slideDown();`.
 
@@ -43,7 +43,7 @@ $$ details-ViewTransitions
 
 ___
 
-## Animate According with JavaScript via WAAPI
+## Animate Accordion with JavaScript via WAAPI
 
 Get ready, it's about to be heavy.
 

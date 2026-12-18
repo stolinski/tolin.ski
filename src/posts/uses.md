@@ -3,9 +3,10 @@ title: Scott Tolinski Uses
 date: '2024-01-01'
 tags:
   - gear
-  - podcasting
+  - podcast
 category: posts
 status: LIVE
+description: "The podcasting, video, and desk hardware Scott Tolinski uses to record Syntax and build software."
 ---
 
 

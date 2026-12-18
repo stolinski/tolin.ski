@@ -1,6 +1,6 @@
 ---
 icon: 🏗️
+description: Web apps, CSS generators, and open-source developer tools built by Scott Tolinski.
 ---
 
-
-Projects can be anything from small demos to full on websites I've made. I like working on dev tools to learn new frameworks and skills.
+Projects ranging from small interactive tools to full web apps and open-source developer utilities.

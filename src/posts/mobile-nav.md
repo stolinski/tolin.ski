@@ -5,7 +5,7 @@ tags:
   - html
   - css
   - popover
-  - WAAPI
+  - waapi
 category: cool-treats
 status: LIVE
 ---

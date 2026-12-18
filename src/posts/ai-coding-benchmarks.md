@@ -8,11 +8,8 @@ tags:
   - css
 category: posts
 status: LIVE
+description: "I built SyntaxBench and had developers judge the results blind. Here’s how to read AI coding benchmarks, spot misleading scores, and test models on your own work."
 ---
-
-<svelte:head>
-	<meta name="description" content="I built SyntaxBench and had developers judge the results blind. Here’s how to read AI coding benchmarks, spot misleading scores and test models on your own work." />
-</svelte:head>
 
 <iframe class="youtube" width="100%" src="https://www.youtube.com/embed/tnjCqKhIvbM" title="Do We Know Which Models Are Actually Good?" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
@@ -59,7 +56,7 @@ That sounds pretty close to my job! Now change one thing at a time.
 
 That last distinction is what you're looking at when you see **pass@1 vs. pass@5**. One estimates the chance a single attempt works. The other estimates the chance at least one of five works. If I can run a cheap, reliable test to pick the winner, five attempts might be a great deal. If I have to watch five edits of a podcast, you've just given me a job.
 
-The harness question is why I wanted two ways to run [SyntaxBench](https://bench.syntax.fm/). In one, we put models in the same stripped-down coding agent, Pi. In the other, we run them in their own tools, like Claude Code or Codex, without my personal configuration. I'm curious which model does better given the same tools. I'm also curious which tool I should open Monday morning. Those are different questions.
+The harness question is why I wanted two ways to run [SyntaxBench](https://bench.syntax.fm/). In one, we put models in the same stripped-down coding agent, [Pi](/posts/if-youre-building-agents-make-them-durable). In the other, we run them in their own tools, like Claude Code or Codex, without my personal configuration. I'm curious which model does better given the same tools. I'm also curious which tool I should open Monday morning. Those are different questions.
 
 ## Why good benchmarks go bad
 

@@ -1,42 +1,34 @@
 <script lang="ts">
-	import { getHighlighter } from '$/highlighter';
-	import { browser } from '$app/environment';
+	import { formatDemoTitle } from '$utils/seo';
 
-	let { path } = $props();
-	let raw: string = $state('');
-	let shiki_code: string = $state('');
-	async function importRawCode() {
-		try {
-			raw = (await import(`$/demo/${path}.html?raw`)).default;
-			const highlighter = await getHighlighter();
-			const html = await highlighter.codeToHtml(raw, {
-				lang: 'html',
-				theme: 'syntax',
-			});
-			shiki_code = html;
-			raw = `${raw}<style></style>`;
-			return;
-		} catch (error) {
-			console.error(error);
-		}
-	}
+	let {
+		path,
+		raw = '',
+		code = '',
+		title,
+	}: {
+		path: string;
+		raw?: string;
+		code?: string;
+		title?: string;
+	} = $props();
+
+	const iframeTitle = $derived(title ?? `${formatDemoTitle(path)} live demo`);
 </script>
 
-{#if browser}
-	<div class="demo stack">
-		{#await importRawCode() then}
-			<div class="demo-preview">
-				<iframe class="demo-frame" srcdoc={raw} title="Demo preview"></iframe>
-			</div>
-			<div class="demo-code">
-				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-				{@html shiki_code}
-			</div>
-		{:catch}
-			<p>Error</p>
-		{/await}
-	</div>
-{/if}
+<div class="demo stack">
+	{#if raw}
+		<div class="demo-preview">
+			<iframe class="demo-frame" srcdoc={raw} title={iframeTitle} loading="lazy"></iframe>
+		</div>
+	{/if}
+	{#if code}
+		<div class="demo-code">
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+			{@html code}
+		</div>
+	{/if}
+</div>
 
 <style>
 	.demo {

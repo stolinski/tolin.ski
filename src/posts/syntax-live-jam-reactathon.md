@@ -11,4 +11,4 @@ The 2nd ever Syntax Live. Wes and I had games and fun user interaction.
 
 <!-- excerpt -->
 
-<iframe width="100%" class="youtube"  src="https://www.youtube.com/embed/keynw6xAsqo?si=vcyRyMVD_FWE1OAs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" class="youtube" src="https://www.youtube.com/embed/keynw6xAsqo?si=vcyRyMVD_FWE1OAs" title="Syntax Live at Reactathon 2019 — Scott Tolinski and Wes Bos" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

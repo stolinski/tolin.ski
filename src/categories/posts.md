@@ -1,5 +1,6 @@
 ---
 icon: 📝
+description: Technical essays and guides by Scott Tolinski on web development, CSS, local-first software, and AI coding agents.
 ---
 
-This is my blog. General posts about anything that's not covered in any of the other categories.
+Essays and technical notes on web development, modern CSS, local-first software, and AI coding agents.

@@ -25,7 +25,17 @@
 	}
 </script>
 
+<svelte:head>
+	<title>CSS light-dark() Experiment | Scott Tolinski</title>
+	<meta
+		name="description"
+		content="Interactive CSS light-dark() color-scheme and theming experiment by Scott Tolinski."
+	/>
+	<meta name="robots" content="noindex, follow" />
+</svelte:head>
+
 <section>
+	<h1>CSS light-dark() Experiment</h1>
 	<p>
 		This is some generic placeholder text. Stuff we used to use lorem ipsum for, or maybe wutang
 		ipsum.

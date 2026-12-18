@@ -1,20 +1,34 @@
-import { desluggify } from '@drop-in/tools';
 import type { Category } from '$types/types';
+import { formatDisplayLabel } from '$utils/seo';
 
-export function get_all_categories() {
-	let categories: Category[] = [];
+function isCategoryMetadata(value: unknown): value is { icon: string; description?: string } {
+	return (
+		typeof value === 'object' &&
+		value !== null &&
+		'icon' in value &&
+		typeof (value as { icon: unknown }).icon === 'string'
+	);
+}
 
-	const paths = import.meta.glob('/src/categories/*.md', { eager: true });
+export function get_all_categories(): Category[] {
+	const categories: Category[] = [];
 
-	for (const path in paths) {
-		const file = paths[path];
+	const metadataByPath = import.meta.glob<unknown>('/src/categories/*.md', {
+		eager: true,
+		import: 'metadata',
+	});
+
+	for (const [path, metadata] of Object.entries(metadataByPath)) {
 		const slug = path.split('/').at(-1)?.replace('.md', '');
+		if (!slug || !isCategoryMetadata(metadata)) continue;
 
-		if (file && typeof file === 'object' && 'metadata' in file && slug) {
-			const metadata = file.metadata;
-			const category = { name: desluggify(slug), slug, metadata };
-			categories.push(category);
-		}
+		categories.push({
+			name: formatDisplayLabel(slug),
+			description: metadata.description,
+			slug,
+			metadata,
+		});
 	}
-	return categories;
+
+	return categories.sort((a, b) => a.name.localeCompare(b.name));
 }

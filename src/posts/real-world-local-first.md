@@ -11,8 +11,6 @@ The compendium for Real World Local First @ Svelte Summit May 8th 2025
 
 <!-- excerpt -->
 
-## Compendium
-
 ## Demos
 
 [Habit Path](https://habitpath.io)
@@ -23,6 +21,8 @@ The compendium for Real World Local First @ Svelte Summit May 8th 2025
 
 
 ## Posts and Explanations
+
+[The Spectrum of Local First Libraries](/posts/local-first-options)
 
 [Local First Links](https://localfirstweb.dev/)
 
@@ -37,7 +37,6 @@ The compendium for Real World Local First @ Svelte Summit May 8th 2025
 
 
 ## Syntax Episodes
+<iframe width="560" height="315" src="https://www.youtube.com/embed/hAxdOUgjctk?si=NdfzS3U_qb_PKre2" title="Syntax Podcast: Local-First Web Apps Episode 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/hAxdOUgjctk?si=NdfzS3U_qb_PKre2" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/aKaSOVzquqA?si=Fi-6JTiBfCJc9Wrj" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/aKaSOVzquqA?si=Fi-6JTiBfCJc9Wrj" title="Syntax Podcast: Local-First Web Apps Episode 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

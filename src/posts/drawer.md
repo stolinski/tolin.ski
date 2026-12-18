@@ -7,9 +7,6 @@ tags:
 category: cool-treats
 status: LIVE
 ---
-<script>
-
-</script>
 
 How to make a drawer with `<dialog>` using only browser APIs.
 
@@ -37,7 +34,7 @@ Yes! The only newer feature here is the Web Animations API with 97% support.
 
 Choosing between the popover API and the dialog API has been a bit of a back and forth for me. Here is a version of a slide up drawer built with `<dialog>`
 
-This version uses a few weakly supported APIs, so for non-experimental use cases see the JS version below.
+This version uses newer CSS APIs (`@starting-style` and `transition-behavior: allow-discrete`); if you need broader legacy browser support, see the JS version above.
 
 ___
 

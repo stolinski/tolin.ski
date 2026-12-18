@@ -16,15 +16,17 @@
 			<nav class="footer-nav" aria-label="Footer">
 				<div class="footer-grid">
 					<section class="footer-col" aria-labelledby="footer-site">
-						<h2 id="footer-site" class="h6 footer-heading">Site</h2>
+						<p id="footer-site" class="h6 footer-heading">Site</p>
 						<ul class="no-list">
 							<li><a href="/">Home</a></li>
 							<li><a href="/demos">Demos</a></li>
+							<li><a href="/rss.xml">RSS</a></li>
+							<li><a href="/llms.txt">llms.txt</a></li>
 						</ul>
 					</section>
 
 					<section class="footer-col" aria-labelledby="footer-categories">
-						<h2 id="footer-categories" class="h6 footer-heading">Categories</h2>
+						<p id="footer-categories" class="h6 footer-heading">Categories</p>
 						<ul class="no-list">
 							<li><a href="/posts">Posts</a></li>
 							<li><a href="/talks">Talks</a></li>
@@ -35,18 +37,36 @@
 					</section>
 
 					<section class="footer-col" aria-labelledby="footer-elsewhere">
-						<h2 id="footer-elsewhere" class="h6 footer-heading">Elsewhere</h2>
+						<p id="footer-elsewhere" class="h6 footer-heading">Elsewhere</p>
 						<ul class="no-list">
 							<li>
-								<a href="https://syntax.fm" rel="noreferrer noopener" target="_blank">Syntax</a>
+								<a href="https://syntax.fm" rel="me noreferrer noopener" target="_blank">Syntax</a>
 							</li>
 							<li>
 								<a
 									href="https://github.com/stolinski"
-									rel="noreferrer noopener"
+									rel="me noreferrer noopener"
 									target="_blank"
 								>
 									GitHub
+								</a>
+							</li>
+							<li>
+								<a
+									href="https://bsky.app/profile/tolin.ski"
+									rel="me noreferrer noopener"
+									target="_blank"
+								>
+									Bluesky
+								</a>
+							</li>
+							<li>
+								<a
+									href="https://www.youtube.com/@SyntaxFM"
+									rel="me noreferrer noopener"
+									target="_blank"
+								>
+									YouTube
 								</a>
 							</li>
 						</ul>
@@ -134,6 +154,9 @@
 		margin: 0 0 var(--pad-s);
 		letter-spacing: 0.06em;
 		opacity: 0.9;
+		font-family: 'wake', sans-serif;
+		font-weight: 900;
+		text-transform: uppercase;
 	}
 
 	.no-list {

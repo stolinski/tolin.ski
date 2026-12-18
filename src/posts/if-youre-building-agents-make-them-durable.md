@@ -7,6 +7,7 @@ tags:
   - javascript
 category: posts
 status: LIVE
+description: "Why long-running and autonomous AI agents need crash recovery, resumable state, and safe tool replay — and how Pi Durable replaces brittle custom agent plumbing."
 ---
 
 **Try it on your own agent.** Paste this into your coding agent from your project:
@@ -29,7 +30,7 @@ by moving to Pi Durable:
 Point to the example that backs up each claim. Don't change any code.
 ```
 
-<iframe class="youtube" width="100%" src="https://www.youtube.com/embed/BLRReTwV8Fc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe class="youtube" width="100%" src="https://www.youtube.com/embed/BLRReTwV8Fc" title="If You're Building Agents, Make Them Durable — Pi Durable Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 Last night, my code fixed itself.
 
@@ -241,6 +242,6 @@ The [README](https://github.com/earendil-works/pi/tree/main/packages/durable) is
 
 If you already have an agent system, point your agent at those examples and ask what you'd gain from moving to Pi Durable. If you're building agents of any kind, I think it's worth a look.
 
-I'm also experimenting with durable agents for creative labs and for the Syntax team's Slack bot. If you want to hear more about my personal agent, my setup, or self-healing software, let me know. It's a really cool system, and it keeps getting cooler.
+I'm also experimenting with durable agents for creative labs, [AI coding benchmarks](/posts/ai-coding-benchmarks), and the Syntax team's Slack bot. If you want to hear more about my personal agent, my setup, or self-healing software, let me know. It's a really cool system, and it keeps getting cooler.
 
 Have you tried Pi Durable yet? I think it's sick.

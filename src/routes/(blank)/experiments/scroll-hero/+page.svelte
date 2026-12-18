@@ -1,3 +1,12 @@
+<svelte:head>
+	<title>CSS Scroll Animations Experiment | Scott Tolinski</title>
+	<meta
+		name="description"
+		content="CSS scroll-driven animations experiment using animation-timeline and scroll-snap without JavaScript."
+	/>
+	<meta name="robots" content="noindex, follow" />
+</svelte:head>
+
 <div class="scope">
 	<div class="wrapper">
 		<section id="section1">

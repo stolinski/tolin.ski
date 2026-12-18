@@ -4,8 +4,8 @@ date: '2024-06-07'
 tags:
   - html
   - css
-	- popover
-	- starting-style
+  - popover
+  - starting-style
 category: cool-treats
 status: DRAFT
 ---

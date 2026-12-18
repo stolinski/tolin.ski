@@ -9,7 +9,7 @@
 </script>
 
 <section class="stack sidebar-tags">
-	<h3 class="h6">Tags</h3>
+	<h2 class="h6">Tags</h2>
 	<PostTags {tags} />
 </section>
 

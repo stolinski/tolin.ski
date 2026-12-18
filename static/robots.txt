@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /temp
+Disallow: /experiments/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+Sitemap: https://tolin.ski/sitemap.xml

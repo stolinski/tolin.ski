@@ -11,4 +11,4 @@ One of my first big stage talks back when Vercel was called Zeit. I talked about
 
 <!-- excerpt -->
 
-<iframe class="youtube" width="100%" src="https://www.youtube.com/embed/xK3BhwDRuL8?si=aP7rVHHBpU9lIpVi" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe class="youtube" width="100%" src="https://www.youtube.com/embed/xK3BhwDRuL8?si=aP7rVHHBpU9lIpVi" title="2 Fast 2 Furious — Scott Tolinski at Zeit Day 2018" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

@@ -12,8 +12,8 @@
 	} = $props();
 </script>
 
-<h3 class="h6">Categories</h3>
-<section>
+<section class="stack">
+	<h2 class="h6">Categories</h2>
 	<ul>
 		{#each categories as category}
 			<li>

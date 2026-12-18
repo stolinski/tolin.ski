@@ -11,24 +11,22 @@ The compendium for Install Nothing @ JSNation June 13th 2024.
 
 <!-- excerpt -->
 
-## Compendium
-
 ## Demos
 
-[All Demos](https://tolin.ski/demos)
+[All Demos](/demos)
 
 ## Posts and Explanations
 
-[Dialogs and Modals](https://tolin.ski/cool-treats/dialog)
+[Dialogs and Modals](/cool-treats/dialog)
 
-[Menus and Popover](https://tolin.ski/cool-treats/popover)
+[Menus and Popover](/cool-treats/popover)
 
-[Mobile Nav](https://tolin.ski/cool-treats/mobile-nav)
+[Mobile Nav](/cool-treats/mobile-nav)
 
-[Drawers with Dialog](https://tolin.ski/cool-treats/drawer)
+[Drawers with Dialog](/cool-treats/drawer)
 
-[Accordions](https://tolin.ski/cool-treats/accordion)
+[Accordions](/cool-treats/accordion)
 
-[Slider](https://tolin.ski/cool-treats/slide-show)
+[Slider](/cool-treats/slide-show)
 
 

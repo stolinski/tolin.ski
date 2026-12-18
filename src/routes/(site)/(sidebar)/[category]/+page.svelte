@@ -7,7 +7,6 @@
 
 <div class="stack">
 	<div class="stack">
-		<p class="fs-xs">Category</p>
 		<h1>{data.category}</h1>
 		<div class="post-content">
 			<Content />

@@ -11,12 +11,11 @@ function remove_html_elements(data) {
 	let excerpt_index = -1;
 	let yaml_index = -1;
 
-	// Find the indices of the <script />, <!-- excerpt -->, and type: 'yaml'
 	data.forEach((/** @type {{type: string, value?: string}} */ item, /** @type {number} */ index) => {
-		if (item.type === 'html' && item.value?.startsWith('<script>')) {
+		if (item.type === 'html' && item.value?.trim().startsWith('<script')) {
 			script_index = index;
 		}
-		if (item.type === 'html' && item.value === '<!-- excerpt -->') {
+		if (item.type === 'html' && item.value?.trim() === '<!-- excerpt -->') {
 			excerpt_index = index;
 		}
 		if (item.type === 'yaml') {
@@ -24,11 +23,9 @@ function remove_html_elements(data) {
 		}
 	});
 
-	// Determine the start index (script or yaml) and end index (excerpt)
 	let start_index = script_index !== -1 ? script_index : yaml_index;
 	let end_index = excerpt_index !== -1 ? excerpt_index : data.length;
 	if (start_index !== -1 && end_index !== -1 && start_index < end_index) {
-		// Filter out HTML elements between start and end index
 		return data.filter((/** @type {{type: string, value?: string}} */ item, /** @type {number} */ index) => {
 			if (index <= start_index || index >= end_index) {
 				return true;
@@ -37,35 +34,36 @@ function remove_html_elements(data) {
 		});
 	}
 
-	return data; // Return the original array if conditions are not met
+	return data;
 }
 
 /**
- * Just takes the excerpt string and makes it an html string
+ * Converts excerpt markdown into HTML.
  * @param {string} markdown
- * @returns string
+ * @returns {Promise<string>}
  */
 const markdown_to_html = async (markdown) => {
 	const file = await unified().use(remarkParse).use(remarkHtml).process(markdown);
-
 	return String(file);
 };
 
 /**
- * Extracts excerpt html from markdown string
+ * Extracts excerpt markdown before <!-- excerpt -->, stripping script/head blocks.
  * @param {string} markdown
  * @returns {string}
  */
 const extract = (markdown) => {
-	const frontmatterEnd = markdown.indexOf('---', 3) + 3; // Finding the end of the frontmatter section
+	const frontmatterEnd = markdown.indexOf('---', 3) + 3;
 	const withoutFrontmatter = markdown.slice(frontmatterEnd).trim();
 	const excerptIndex = withoutFrontmatter.indexOf('<!-- excerpt -->');
 
-	if (excerptIndex !== -1) {
-		return withoutFrontmatter.slice(0, excerptIndex).trim();
-	}
+	const rawExcerpt =
+		excerptIndex !== -1 ? withoutFrontmatter.slice(0, excerptIndex) : withoutFrontmatter;
 
-	return withoutFrontmatter.trim();
+	return rawExcerpt
+		.replace(/<script[\s\S]*?<\/script>/gi, '')
+		.replace(/<svelte:head>[\s\S]*?<\/svelte:head>/gi, '')
+		.trim();
 };
 
 export function dropInExcerpt() {
@@ -76,15 +74,15 @@ export function dropInExcerpt() {
 			const pre_excerpt = extract(file.contents);
 			const html = await markdown_to_html(pre_excerpt);
 			if (file.data.fm) {
-				// Modify the frontmatter data directly
 				file.data.fm.excerpt = html;
 			} else {
-				// If frontmatter data doesn't exist, create a new object
 				file.data.fm = {
 					excerpt: html,
 				};
 			}
 			new_tree = remove_html_elements(tree.children);
+		} else if (file.data.fm?.description && !file.data.fm.excerpt) {
+			file.data.fm.excerpt = await markdown_to_html(String(file.data.fm.description));
 		}
 		tree.children = new_tree;
 		return tree;

@@ -19,20 +19,13 @@ let langs = ['javascript', 'typescript', 'css', 'html', 'svelte', 'jsx', 'bash']
  */
 function mdsvexOptions(options) {
 	const { theme } = options;
-	/** @type {boolean} */
-	let themeLoaded = false;
 	return {
 		extensions: ['.md', '.svx'],
-		remarkPlugins: [dropInExcerpt, examples, [remarkToc, { tight: true }]],
+		remarkPlugins: [dropInExcerpt, [examples, { theme }], [remarkToc, { tight: true }]],
 		rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings],
 		highlight: {
 			highlighter: async (/** @type {string} */ code, /** @type {string} */ lang = 'text') => {
-				const highlighter = await getHighlighter({ langs });
-
-				if (!themeLoaded) {
-					await highlighter.loadTheme(theme);
-					themeLoaded = true;
-				}
+				const highlighter = await getHighlighter({ langs, customTheme: theme });
 				const html = escapeSvelte(highlighter.codeToHtml(code, { lang, theme: 'syntax' }));
 				return `{@html \`${html}\` }`;
 			},
