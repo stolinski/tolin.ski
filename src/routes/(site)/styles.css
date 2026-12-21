@@ -173,6 +173,25 @@ body {
 	box-shadow: var(--shadow-5);
 }
 
+/* Keep longer feature names legible in Wake without a synthetic bold weight. */
+.short-title,
+.short-article :is(h2, h3) {
+	font-weight: 400;
+	letter-spacing: 0.01em;
+	word-spacing: 0.055em;
+	text-wrap: balance;
+	line-height: 1.02;
+	overflow-wrap: anywhere;
+}
+
+.short-title {
+	font-size: clamp(2rem, 4.4vw, 3.5rem);
+}
+
+.short-article :is(h2, h3) {
+	font-size: clamp(1.65rem, 3.25vw, 2.5rem);
+}
+
 /* Post / markdown content */
 .post-content {
 }

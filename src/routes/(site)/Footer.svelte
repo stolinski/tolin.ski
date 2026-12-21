@@ -19,6 +19,7 @@
 						<p id="footer-site" class="h6 footer-heading">Site</p>
 						<ul class="no-list">
 							<li><a href="/">Home</a></li>
+							<li><a href="/shorts">Browser Shorts</a></li>
 							<li><a href="/demos">Demos</a></li>
 							<li><a href="/rss.xml">RSS</a></li>
 							<li><a href="/llms.txt">llms.txt</a></li>

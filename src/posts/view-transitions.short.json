@@ -1,0 +1,4 @@
+{
+  "tryIt": "Open the basketball, go Back, then try the hat.",
+  "prompt": "Where would view transitions help us?\n\nFind same-origin pages that share an image. Which pairs would you animate and why? Link to the code. No edits yet.\n\nTrace the links from lists, search results and galleries to detail pages. Check which links load a new document on the same origin and which a client-side router handles.\n\nFor the strongest matches, show where both pages could opt in and how a stable ID could pair the same item without giving two visible images the same name. Flag carousels or repeated cards that could break the match.\n\nExplain how to check Back navigation and reduced motion. If the animation would make it harder to follow the page change, say so."
+}

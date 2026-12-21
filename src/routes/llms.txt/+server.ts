@@ -21,6 +21,8 @@ export async function GET() {
 		`- Website: ${SITE_URL}/`,
 		...settings.author.sameAs.map((url) => `- ${url}`),
 		'',
+		`- [Browser Shorts](${SITE_URL}/shorts): Short videos, live examples, code and prompts for reviewing an app.`,
+		'',
 		'## Machine-Readable Feeds',
 		'',
 		`- [Full Markdown Corpus](${SITE_URL}/llms-full.txt): Complete text and code of every published post and embedded demo.`,

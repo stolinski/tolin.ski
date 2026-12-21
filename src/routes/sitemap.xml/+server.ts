@@ -45,6 +45,8 @@ export async function GET() {
 		entries.push({ loc: `${SITE_URL}/tags/${encodeURIComponent(tag)}`, lastmod });
 	}
 
+	const latestShort = posts.find(post => post.short);
+	if (latestShort) entries.push({ loc: `${SITE_URL}/shorts`, lastmod: toIsoDate(latestShort.date) });
 	entries.push({ loc: `${SITE_URL}/demos`, lastmod: latestPostDate });
 	for (const demo of demos) {
 		entries.push({ loc: `${SITE_URL}/demos/${demo}` });

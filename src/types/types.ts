@@ -8,6 +8,7 @@ export type Post = {
 	description?: string;
 	tags: string[];
 	status: PostStatus;
+	short?: string;
 	excerpt?: string;
 	category: string;
 };

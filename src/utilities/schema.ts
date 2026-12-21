@@ -155,6 +155,20 @@ export function buildPostGraph(params: {
 	};
 
 	const videoNodes = buildVideoNodes(url, videos, publishedIso, description);
+	if (post.short) {
+		const media = `${SITE_URL}/short-assets/${post.slug}`;
+		videoNodes.push({
+			'@type': 'VideoObject',
+			'@id': `${url}#video`,
+			name: post.title,
+			description,
+			thumbnailUrl: `${media}/poster.jpg`,
+			contentUrl: `${media}/short.mp4`,
+			duration: 'PT10S',
+			uploadDate: toIsoDateTime(post.date),
+			author: { '@id': PERSON_ID },
+		});
+	}
 	if (videoNodes.length > 0) {
 		articleNode.video = videoNodes.map((node) => ({ '@id': node['@id'] }));
 	}

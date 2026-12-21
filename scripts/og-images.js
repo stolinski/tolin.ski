@@ -172,6 +172,7 @@ const ROUTES_PATH = join(OUTPUT_DIR, '_routes.json');
 const ROUTES_LIMIT = 100;
 const PINNED_EXCLUDES = [
 	'/og/*',
+	'/short-assets/*',
 	'/robots.txt',
 	'/sitemap.xml',
 	'/rss.xml',

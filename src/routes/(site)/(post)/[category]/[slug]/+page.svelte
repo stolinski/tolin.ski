@@ -1,5 +1,6 @@
 <script lang="ts">
 	import PostTags from '$/lib/PostTags.svelte';
+	import ShortDemo from '$lib/shorts/ShortDemo.svelte';
 	import Excerpt from '$/lib/Excerpt.svelte';
 	import { settings } from '$settings';
 	import { formatReadableDate, toIsoDate } from '$utils/seo';
@@ -16,9 +17,13 @@
 			<a href="/">Home</a>
 			<span aria-hidden="true">/</span>
 			<a href="/{data.meta.category}">{data.categoryLabel}</a>
+			{#if data.meta.short}
+				<span aria-hidden="true">/</span>
+				<a href="/shorts">Browser Shorts</a>
+			{/if}
 		</nav>
 
-		<h1>{data.meta.title}</h1>
+		<h1 class:short-title={data.meta.short}>{data.meta.title}</h1>
 
 		<p class="byline fs-xs">
 			<span>By <a href="/" rel="author">{settings.author.name}</a></span>
@@ -35,7 +40,12 @@
 		{/if}
 		<PostTags slug={data.meta.slug} tags={data.meta.tags} />
 
-		<div class="post-content">
+		<div class="post-content" class:short-article={data.meta.short}>
+			{#if data.demo}
+				{#key data.meta.slug}
+					<ShortDemo post={data.meta} demo={data.demo} />
+				{/key}
+			{/if}
 			<Content />
 		</div>
 	</article>

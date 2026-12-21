@@ -1,0 +1,8 @@
+{
+  "tryIt": "Switch between Scout and Miso and watch the gap between the photo and the ring.",
+  "comparison": {
+    "label": "border-area",
+    "off": "input:checked + img { background: none; border-image: var(--ring) 1; }"
+  },
+  "prompt": "Could background-clip: border-area simplify our CSS?\n\nFind rounded gradient borders using masks or wrappers. Link to the best fits and explain why. No edits yet.\n\nCheck selected items, buttons and cards for border-image, layered backgrounds, masks and pseudo-elements. Look for extra markup used only to paint a border.\n\nFor each candidate, explain what we could remove and what still paints the fill or protects the focus ring. Check whether a transparent border would let the gradient show through without changing the element’s size.\n\nWould a solid fallback still make the selected state clear? Flag any cases where the current code is simpler or works better."
+}

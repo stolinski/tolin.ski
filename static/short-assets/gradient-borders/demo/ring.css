@@ -1,0 +1,7 @@
+@supports (background-clip: border-area) {
+  input:checked + img {
+    border-color: transparent;
+    background: var(--ring) border-box;
+    background-clip: border-area;
+  }
+}

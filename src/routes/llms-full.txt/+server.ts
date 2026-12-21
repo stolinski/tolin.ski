@@ -2,6 +2,7 @@ import { SITE_URL, settings } from '$settings';
 import { get_all_posts } from '$lib/data/posts';
 import {
 	expandMarkdownDemos,
+	getShortDemo,
 	readRawPostMarkdown,
 	resolvePostDescription,
 } from '$lib/server/content';
@@ -30,6 +31,8 @@ export async function GET() {
 
 		const description = resolvePostDescription(post, raw);
 		const body = await expandMarkdownDemos(raw);
+		const demo = getShortDemo(post);
+		const media = `${SITE_URL}/short-assets/${post.slug}`;
 		const url = `${SITE_URL}/${post.category}/${post.slug}`;
 
 		sections.push(
@@ -43,6 +46,10 @@ export async function GET() {
 			`- Summary: ${description}`,
 			'',
 			body,
+			...(demo ? [
+				'', `[Video](${media}/short.mp4) · [Live demo](${media}/demo/)`, demo.tryIt,
+				'', '### Send your agent this prompt', '', '```text', demo.prompt, '```',
+			] : []),
 			'',
 			'---',
 			'',

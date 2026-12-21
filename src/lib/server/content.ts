@@ -21,6 +21,19 @@ const rawDemosByPath = import.meta.glob<string>('/src/demo/*.html', {
 	import: 'default',
 });
 
+const shorts = import.meta.glob<{
+	tryIt: string;
+	comparison?: { label: string; off: string };
+	prompt: string;
+}>('/src/posts/*.short.json', { eager: true, import: 'default' });
+
+export function getShortDemo(post: Post) {
+	if (!post.short) return null;
+	const demo = shorts[`/src/posts/${post.slug}.short.json`];
+	if (!demo?.prompt || !demo.tryIt) throw new Error(`Missing demo or prompt for ${post.slug}`);
+	return demo;
+}
+
 let highlighterPromise: Promise<Highlighter> | null = null;
 
 async function getServerHighlighter(): Promise<Highlighter> {

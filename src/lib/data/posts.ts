@@ -31,6 +31,7 @@ function parsePostMetadata(raw: unknown, slug: string): Post | null {
 		description: typeof raw.description === 'string' ? raw.description : undefined,
 		tags,
 		status: raw.status,
+		short: typeof raw.short === 'string' ? raw.short : undefined,
 		excerpt: typeof raw.excerpt === 'string' ? raw.excerpt : undefined,
 		category: raw.category,
 	};

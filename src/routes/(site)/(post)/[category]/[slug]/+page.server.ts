@@ -1,7 +1,7 @@
 import { error, redirect } from '@sveltejs/kit';
 import { SITE_URL } from '$settings';
 import { get_all_posts, get_related_posts } from '$lib/data/posts';
-import { getPostSeoDetails } from '$lib/server/content';
+import { getPostSeoDetails, getShortDemo } from '$lib/server/content';
 import type { PageSeo } from '$types/types';
 import { buildPostGraph } from '$utils/schema';
 import { buildCanonicalUrl, formatDisplayLabel, toIsoDate } from '$utils/seo';
@@ -58,6 +58,7 @@ export const load = async function ({ params }) {
 		title: post.title,
 		seo,
 		meta: post,
+		demo: getShortDemo(post),
 		categoryLabel: formatDisplayLabel(post.category),
 		relatedPosts: get_related_posts(post, 3),
 	};
