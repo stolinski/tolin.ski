@@ -180,10 +180,14 @@ const PINNED_EXCLUDES = [
 	'/llms-full.txt',
 	'/favicon.svg',
 ];
+/** @type {{ include: string[], exclude: string[] }} */
 const routes = JSON.parse(await readFile(ROUTES_PATH, 'utf8'));
 for (const path of PINNED_EXCLUDES.toReversed()) {
-	const existingIndex = routes.exclude.indexOf(path);
-	if (existingIndex !== -1) routes.exclude.splice(existingIndex, 1);
+	// Pages rejects a wildcard and individual files covered by it in the same list.
+	const prefix = path.endsWith('/*') ? path.slice(0, -1) : null;
+	routes.exclude = routes.exclude.filter(
+		(rule) => rule !== path && !(prefix && rule.startsWith(prefix)),
+	);
 	routes.exclude.unshift(path);
 }
 while (routes.include.length + routes.exclude.length > ROUTES_LIMIT) routes.exclude.pop();

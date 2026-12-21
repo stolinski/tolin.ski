@@ -17,7 +17,18 @@ assert.equal(
 	Math.min(3, slugs.length),
 );
 assert.ok(read('sitemap.xml').includes('<loc>https://tolin.ski/shorts</loc>'));
-assert.ok(read('_routes.json').includes('"/short-assets/*"'));
+/** @type {{ include: string[], exclude: string[] }} */
+const routes = JSON.parse(read('_routes.json'));
+assert.ok(routes.exclude.includes('/short-assets/*'));
+assert.ok(routes.include.length + routes.exclude.length <= 100);
+for (const wildcard of routes.exclude.filter((path) => path.endsWith('/*'))) {
+	const prefix = wildcard.slice(0, -1);
+	assert.deepEqual(
+		routes.exclude.filter((path) => path.startsWith(prefix)),
+		[wildcard],
+		`Overlapping Cloudflare Pages rules under ${prefix}`,
+	);
+}
 
 for (const slug of slugs) {
 	const url = '/cool-treats/' + slug;
