@@ -14,7 +14,7 @@
 	let frame: HTMLIFrameElement;
 	let prompt: HTMLParagraphElement;
 	let expanded = $state(false);
-	let copyLabel = $state('Copy agent prompt');
+	let copyLabel = $state<'Copy' | 'Copied' | 'Copy manually'>('Copy');
 	let comparisonOn = $state(true);
 
 	function compare() {
@@ -32,7 +32,7 @@
 	async function copyPrompt() {
 		try {
 			await navigator.clipboard.writeText(demo.prompt);
-			copyLabel = 'Prompt copied';
+			copyLabel = 'Copied';
 		} catch {
 			expanded = true;
 			await tick();
@@ -40,7 +40,7 @@
 			range.selectNodeContents(prompt);
 			window.getSelection()?.removeAllRanges();
 			window.getSelection()?.addRange(range);
-			copyLabel = 'Select and copy below';
+			copyLabel = 'Copy manually';
 		}
 	}
 </script>
@@ -82,15 +82,21 @@
 				<code>{demo.comparison.label}</code>
 			</label>
 		{/if}
-		<a href="{media}/demo/" data-sveltekit-reload target="_blank" rel="noopener">Open demo ↗</a>
+		<a href="{media}/demo/" data-sveltekit-reload target="_blank" rel="noopener">Open demo</a>
 	</div>
 	<p>{demo.tryIt}</p>
 	<div class="request">
-		<button onclick={copyPrompt} aria-live="polite">{copyLabel}</button>
 		<details bind:open={expanded}>
 			<summary>Agent prompt</summary>
 			<p bind:this={prompt}>{demo.prompt}</p>
 		</details>
+		<button
+			type="button"
+			class="ghost"
+			aria-label={copyLabel === 'Copy' ? 'Copy agent prompt' : copyLabel}
+			aria-live="polite"
+			onclick={copyPrompt}>{copyLabel}</button
+		>
 	</div>
 </section>
 
@@ -132,9 +138,7 @@
 	.controls a {
 		margin-inline-start: auto;
 	}
-	label,
-	button,
-	summary {
+	label {
 		cursor: pointer;
 	}
 	input {
@@ -143,28 +147,31 @@
 		accent-color: var(--fg);
 	}
 	.request {
-		border-block: 1px solid color-mix(in oklab, var(--fg), transparent 78%);
-		padding-block: var(--pad-m);
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		column-gap: var(--pad-s);
+		border-block: var(--border-1);
+		padding-block: var(--pad-s);
 	}
-	summary,
-	button {
-		font-weight: 650;
-		line-height: 1.4;
-		padding-block: 0.65em;
+	details {
+		display: contents;
+	}
+	summary {
+		padding-inline: 0;
+		font-weight: var(--fw-semibold);
+		line-height: var(--lh-s);
 	}
 	button {
-		float: right;
-		margin-inline-start: 0.5em;
-		background: var(--fg);
-		color: var(--bg);
-		padding-inline: 1em;
-		border-radius: var(--br-m);
-		border: 0;
+		grid-area: 1 / 2;
+	}
+	details::details-content,
+	details p {
+		grid-column: 1 / -1;
 	}
 	details p {
-		clear: both;
 		white-space: pre-wrap;
-		margin-block: var(--pad-m) 0;
+		padding-inline: 0;
 	}
 	@container (width < 38rem) {
 		.pair {

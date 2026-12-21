@@ -11,7 +11,7 @@
 <section class="stack" style="--layout-gap: 4rem;">
 	{#if data.shorts.length}
 		<div>
-			<h2 class="short-title"><a href="/shorts">Browser Shorts ↗</a></h2>
+			<h2 class="short-title"><a href="/shorts">Browser Shorts</a></h2>
 			<ShortList posts={data.shorts} compact />
 		</div>
 	{/if}
