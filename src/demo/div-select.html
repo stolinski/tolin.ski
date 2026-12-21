@@ -1,0 +1,204 @@
+<div class="pick">
+	<label for="reviewer">Assign reviewer</label>
+
+	<select id="reviewer" class="pick-select">
+		<!-- the custom trigger — <selectedcontent> mirrors the chosen option -->
+		<button>
+			<selectedcontent></selectedcontent>
+			<span class="pick-caret"></span>
+		</button>
+
+		<option value="maya" selected>
+			<span class="pick-avatar" style="--h: 200">MR</span>
+			<span class="pick-meta">
+				<span class="pick-name">Maya R.</span>
+				<span class="pick-role">Frontend</span>
+			</span>
+		</option>
+
+		<option value="owen">
+			<span class="pick-avatar" style="--h: 265">OB</span>
+			<span class="pick-meta">
+				<span class="pick-name">Owen B.</span>
+				<span class="pick-role">Platform</span>
+			</span>
+		</option>
+
+		<option value="priya">
+			<span class="pick-avatar" style="--h: 150">PN</span>
+			<span class="pick-meta">
+				<span class="pick-name">Priya N.</span>
+				<span class="pick-role">Infrastructure</span>
+			</span>
+		</option>
+
+		<option value="sana">
+			<span class="pick-avatar" style="--h: 330">SK</span>
+			<span class="pick-meta">
+				<span class="pick-name">Sana K.</span>
+				<span class="pick-role">Design</span>
+			</span>
+		</option>
+	</select>
+</div>
+
+<style>
+	body {
+		margin: 0;
+		min-height: 100vh;
+		display: grid;
+		place-items: center;
+		font-family: system-ui, sans-serif;
+	}
+
+	/* ── Customizable <select> ─────────────────────────────────────────────
+	   The dropdown people install react-select / Radix / Headless UI for. The
+	   ONE opt-in below — `appearance: base-select` on BOTH the control and its
+	   ::picker(select) popover — unlocks styling the whole thing, including
+	   the option list that used to force a JS combobox. Chrome 135+. */
+	.pick {
+		display: grid;
+		gap: 14px;
+		width: min(420px, 90vw);
+	}
+	.pick > label {
+		font-size: 0.9rem;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: #94a3b8;
+	}
+
+	.pick-select,
+	.pick-select::picker(select) {
+		appearance: base-select; /* opt the control AND its popover into styling */
+	}
+
+	.pick-select {
+		width: 100%;
+		border: 1px solid rgba(125, 125, 125, 0.35);
+		border-radius: 14px;
+		background: #0b1020;
+		color: #e8eefc;
+		font: inherit;
+		padding: 0;
+	}
+	.pick-select::picker-icon {
+		display: none; /* we draw our own caret */
+	}
+
+	/* the custom trigger (first child of the select) */
+	.pick-select button {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		width: 100%;
+		padding: 12px 16px;
+		border: none;
+		border-radius: 14px;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+	}
+	.pick-select:open button {
+		box-shadow: 0 0 0 2px #22d3ee;
+	}
+
+	/* <selectedcontent> is the live clone of the chosen option in the button */
+	.pick-select selectedcontent {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		flex: 1;
+	}
+	.pick-select selectedcontent .pick-role {
+		display: none; /* trigger shows the avatar + name only */
+	}
+
+	.pick-caret {
+		width: 9px;
+		height: 9px;
+		margin-left: auto;
+		border-right: 2px solid #94a3b8;
+		border-bottom: 2px solid #94a3b8;
+		translate: 0 -2px;
+		rotate: 45deg;
+		transition: rotate 0.25s ease;
+	}
+	.pick-select:open .pick-caret {
+		rotate: 225deg;
+	}
+
+	/* the popover list — it's a real popover, so it can animate open */
+	.pick-select::picker(select) {
+		width: anchor-size(width); /* match the trigger width */
+		margin-top: 8px;
+		padding: 8px;
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		border-radius: 16px;
+		background: #151b2d;
+		box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+
+		opacity: 0;
+		translate: 0 -6px;
+		transition:
+			opacity 0.18s ease,
+			translate 0.18s ease,
+			display 0.18s allow-discrete,
+			overlay 0.18s allow-discrete;
+	}
+	.pick-select:open::picker(select) {
+		opacity: 1;
+		translate: 0;
+	}
+	@starting-style {
+		.pick-select:open::picker(select) {
+			opacity: 0;
+			translate: 0 -6px;
+		}
+	}
+
+	.pick-select option {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		padding: 10px 12px;
+		border-radius: 12px;
+		color: #e8eefc;
+	}
+	.pick-select option::checkmark {
+		display: none; /* drop the native tick — :checked carries the state */
+	}
+	.pick-select option:hover {
+		background: rgba(255, 255, 255, 0.07);
+	}
+	.pick-select option:checked {
+		background: color-mix(in srgb, #22d3ee 22%, transparent);
+	}
+
+	.pick-avatar {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		background: hsl(var(--h) 65% 48%);
+		color: #fff;
+		font-size: 0.95rem;
+		font-weight: 700;
+		letter-spacing: 0.02em;
+	}
+	.pick-meta {
+		display: grid;
+		gap: 2px;
+	}
+	.pick-name {
+		font-size: 1.15rem;
+		font-weight: 600;
+	}
+	.pick-role {
+		font-size: 0.92rem;
+		color: #94a3b8;
+	}
+</style>

@@ -1,0 +1,90 @@
+<div class="carousel">
+	<div class="carousel-slide" style="--i: 1">1</div>
+	<div class="carousel-slide" style="--i: 2">2</div>
+	<div class="carousel-slide" style="--i: 3">3</div>
+	<div class="carousel-slide" style="--i: 4">4</div>
+	<div class="carousel-slide" style="--i: 5">5</div>
+</div>
+
+<style>
+	body {
+		margin: 0;
+		min-height: 100vh;
+		display: grid;
+		place-items: center;
+		font-family: system-ui, sans-serif;
+	}
+
+	/* Carousel: scroll-snap + browser-GENERATED dot markers (::scroll-marker)
+	   and prev/next buttons (::scroll-button). Zero JS. Chrome 135+. */
+	.carousel {
+		width: min(560px, 94vw);
+		height: 300px;
+		display: flex;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-behavior: smooth;
+		scroll-marker-group: after;
+		scrollbar-width: none;
+		border-radius: 18px;
+		position: relative;
+	}
+	.carousel::-webkit-scrollbar {
+		display: none;
+	}
+	.carousel-slide {
+		flex: 0 0 100%;
+		scroll-snap-align: center;
+		display: grid;
+		place-items: center;
+		font-size: 5rem;
+		font-weight: 800;
+		color: #04111b;
+		background: linear-gradient(
+			155deg,
+			hsl(calc(var(--i) * 48) 85% 64%),
+			hsl(calc(var(--i) * 48 + 30) 80% 52%)
+		);
+	}
+	.carousel::scroll-button(left),
+	.carousel::scroll-button(right) {
+		position: absolute;
+		bottom: 16px;
+		width: 46px;
+		height: 46px;
+		border: none;
+		border-radius: 50%;
+		background: rgba(2, 6, 12, 0.55);
+		color: #fff;
+		font-size: 1.6rem;
+		cursor: pointer;
+	}
+	.carousel::scroll-button(left) {
+		content: '‹';
+		left: 16px;
+	}
+	.carousel::scroll-button(right) {
+		content: '›';
+		right: 16px;
+	}
+	.carousel::scroll-button(*):disabled {
+		opacity: 0.3;
+	}
+	.carousel::scroll-marker-group {
+		display: flex;
+		justify-content: center;
+		gap: 12px;
+		padding-top: 18px;
+	}
+	.carousel-slide::scroll-marker {
+		content: '';
+		width: 13px;
+		height: 13px;
+		border-radius: 50%;
+		background: rgba(125, 125, 125, 0.45);
+		cursor: pointer;
+	}
+	.carousel-slide::scroll-marker:target-current {
+		background: #e0445b;
+	}
+</style>

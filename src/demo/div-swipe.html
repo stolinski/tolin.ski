@@ -1,0 +1,199 @@
+<div class="swipe-inbox">
+	<div class="swipe-bar">
+		<span>Inbox</span>
+		<span class="swipe-hint">‹ swipe ›</span>
+	</div>
+	<ul class="swipe-list">
+		<li class="swipe">
+			<!-- first child = left action -->
+			<button class="swipe-act pin">Pin</button>
+
+			<!-- second child = the visible row, sized to 100cqw -->
+			<div class="swipe-row">
+				<span class="swipe-avatar" style="--h: 45">S</span>
+				<span class="swipe-text">
+					<b>Syntax</b>
+					<span>New episode just dropped</span>
+				</span>
+				<span class="swipe-time">9:41</span>
+			</div>
+
+			<!-- third child = right action -->
+			<button class="swipe-act del">Delete</button>
+		</li>
+
+		<li class="swipe">
+			<button class="swipe-act pin">Pin</button>
+			<div class="swipe-row">
+				<span class="swipe-avatar" style="--h: 265">S</span>
+				<span class="swipe-text">
+					<b>Sentry</b>
+					<span>Issue resolved in production</span>
+				</span>
+				<span class="swipe-time">8:12</span>
+			</div>
+			<button class="swipe-act del">Delete</button>
+		</li>
+
+		<li class="swipe">
+			<button class="swipe-act pin">Pin</button>
+			<div class="swipe-row">
+				<span class="swipe-avatar" style="--h: 200">V</span>
+				<span class="swipe-text">
+					<b>Vercel</b>
+					<span>Deployment is ready</span>
+				</span>
+				<span class="swipe-time">Tue</span>
+			</div>
+			<button class="swipe-act del">Delete</button>
+		</li>
+
+		<li class="swipe">
+			<button class="swipe-act pin">Pin</button>
+			<div class="swipe-row">
+				<span class="swipe-avatar" style="--h: 150">G</span>
+				<span class="swipe-text">
+					<b>GitHub</b>
+					<span>Review requested on #482</span>
+				</span>
+				<span class="swipe-time">Mon</span>
+			</div>
+			<button class="swipe-act del">Delete</button>
+		</li>
+	</ul>
+</div>
+
+<style>
+	body {
+		margin: 0;
+		min-height: 100vh;
+		display: grid;
+		place-items: center;
+		font-family: system-ui, sans-serif;
+	}
+
+	/* Swipe-to-reveal row (Graffiti's `.swipe`): the iOS swipe gesture with no
+	   gesture library and NO JS. Each row is a horizontal scroll-snap container
+	   laid out `auto 1fr auto`; the MIDDLE cell is `100cqw` (exactly the row's
+	   width), so the two action buttons sit just offscreen. Native scroll IS the
+	   swipe. The centered cell is the ONLY snap point, so a released swipe
+	   always springs straight back to center. */
+	.swipe-inbox {
+		width: 380px;
+		max-width: 94vw;
+		border-radius: 30px;
+		overflow: hidden;
+		background: #0a0f1c;
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		box-shadow:
+			inset 0 0 0 6px #05070d,
+			0 26px 64px rgba(0, 0, 0, 0.55);
+	}
+	.swipe-bar {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		padding: 20px 22px 14px;
+		font-size: 1.25rem;
+		font-weight: 700;
+		color: #e8eefc;
+	}
+	.swipe-hint {
+		font-size: 0.85rem;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		color: #34d399;
+		opacity: 0.85;
+	}
+	.swipe-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	/* one row = the whole technique. */
+	.swipe {
+		container-type: inline-size;
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		border-top: 1px solid rgba(255, 255, 255, 0.07);
+		scrollbar-width: none;
+	}
+	.swipe::-webkit-scrollbar {
+		display: none;
+	}
+
+	/* the visible row: middle cell, full container width → actions wait
+	   offscreen. center is the only snap point, so a released swipe springs
+	   straight back. */
+	.swipe-row {
+		inline-size: 100cqw;
+		scroll-snap-align: center;
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		padding: 16px 22px;
+		box-sizing: border-box;
+		background: #0d1322;
+	}
+	.swipe-avatar {
+		flex: 0 0 auto;
+		display: grid;
+		place-items: center;
+		width: 42px;
+		height: 42px;
+		border-radius: 50%;
+		font-weight: 800;
+		color: #05070d;
+		background: linear-gradient(
+			155deg,
+			hsl(var(--h) 80% 64%),
+			hsl(calc(var(--h) + 28) 72% 50%)
+		);
+	}
+	.swipe-text {
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+		min-width: 0;
+		flex: 1;
+	}
+	.swipe-text b {
+		font-size: 1.05rem;
+		color: #e8eefc;
+	}
+	.swipe-text span {
+		font-size: 0.92rem;
+		color: #9fb0cf;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.swipe-time {
+		flex: 0 0 auto;
+		align-self: flex-start;
+		font-size: 0.8rem;
+		color: #6b7c99;
+	}
+
+	/* the offscreen actions: a swipe peeks one into view, then it springs back.
+	   no snap-align here — only the centered row snaps, so nothing holds open. */
+	.swipe-act {
+		inline-size: 96px;
+		border: none;
+		border-radius: 0;
+		font-size: 0.95rem;
+		font-weight: 700;
+		color: #fff;
+		cursor: pointer;
+		box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5) inset;
+	}
+	.swipe-act.pin {
+		background: #d9852b;
+	}
+	.swipe-act.del {
+		background: #e0445b;
+	}
+</style>

@@ -1,0 +1,204 @@
+<div class="bs-device">
+	<!-- Decorative app sitting behind the sheet. -->
+	<div class="bs-app">
+		<div class="bs-app-bar">
+			<span>9:41</span>
+			<span>Library</span>
+			<span>＋</span>
+		</div>
+		<div class="bs-grid">
+			<div class="bs-tile" style="--i: 1"></div>
+			<div class="bs-tile" style="--i: 2"></div>
+			<div class="bs-tile" style="--i: 3"></div>
+			<div class="bs-tile" style="--i: 4"></div>
+			<div class="bs-tile" style="--i: 5"></div>
+			<div class="bs-tile" style="--i: 6"></div>
+		</div>
+	</div>
+
+	<!-- The sheet: a scroll-snap container whose rungs are the rest positions. -->
+	<div class="bs-scroller">
+		<div class="bs-dim"></div>
+
+		<!-- each rung's top edge is a snap point: peek → half → full -->
+		<div class="bs-zone" style="height: 154px"></div>
+		<div class="bs-zone" style="height: 180px"></div>
+		<div class="bs-zone" style="height: 30px"></div>
+
+		<div class="bs-panel">
+			<div class="bs-grip"></div>
+			<h4>Share to…</h4>
+			<div class="bs-share">
+				<span class="bs-app-icon" style="--i: 1"><b>S</b>Syntax</span>
+				<span class="bs-app-icon" style="--i: 2"><b>S</b>Sentry</span>
+				<span class="bs-app-icon" style="--i: 3"><b>N</b>Notes</span>
+				<span class="bs-app-icon" style="--i: 4"><b>M</b>Mail</span>
+				<span class="bs-app-icon" style="--i: 5"><b>M</b>More</span>
+			</div>
+			<ul class="bs-list">
+				<li>Copy link</li>
+				<li>Add to favorites</li>
+				<li>Edit details</li>
+			</ul>
+		</div>
+	</div>
+</div>
+
+<style>
+	body {
+		margin: 0;
+		min-height: 100vh;
+		display: grid;
+		place-items: center;
+		font-family: system-ui, sans-serif;
+	}
+
+	/* Multi-detent bottom sheet (the `vaul` job): the peek / half / full rest
+	   positions are CSS scroll-snap points, so native momentum scrolling IS the
+	   drag. The backdrop dims via a scroll-driven animation. No gesture library,
+	   no open/half/full state in JS. `timeline-scope` lets the dim (a sibling)
+	   read the scroller's named scroll-timeline. */
+	.bs-device {
+		position: relative;
+		width: 360px;
+		height: 460px;
+		border-radius: 36px;
+		overflow: hidden;
+		background: #0a0f1c;
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		box-shadow:
+			inset 0 0 0 6px #05070d,
+			0 26px 64px rgba(0, 0, 0, 0.55);
+		timeline-scope: --bs;
+	}
+
+	/* Decorative app behind the sheet. */
+	.bs-app {
+		position: absolute;
+		inset: 0;
+		padding: 20px 18px;
+	}
+	.bs-app-bar {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 4px 6px 16px;
+		font-size: 0.95rem;
+		font-weight: 700;
+		color: #e2e8f0;
+	}
+	.bs-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 12px;
+	}
+	.bs-tile {
+		aspect-ratio: 1;
+		border-radius: 16px;
+		background: linear-gradient(
+			155deg,
+			hsl(calc(var(--i) * 48) 70% 58%),
+			hsl(calc(var(--i) * 48 + 30) 65% 44%)
+		);
+	}
+
+	/* The scroll-snap sheet, overlaid on the app. */
+	.bs-scroller {
+		position: absolute;
+		inset: 0;
+		overflow-y: auto;
+		scroll-snap-type: y mandatory;
+		overscroll-behavior: contain;
+		scrollbar-width: none;
+		scroll-timeline: --bs y;
+	}
+	.bs-scroller::-webkit-scrollbar {
+		display: none;
+	}
+
+	/* Dims the app as the sheet rises — pure scroll-driven animation. Sits
+	   between the app and the (transparent) sheet rungs, so it only shows above
+	   the panel. */
+	.bs-dim {
+		position: absolute;
+		inset: 0;
+		background: #02040a;
+		animation: bs-dim linear both;
+		animation-timeline: --bs;
+	}
+	@keyframes bs-dim {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 0.6;
+		}
+	}
+
+	/* Each rung's top edge is a rest position: peek · half · full. */
+	.bs-zone {
+		scroll-snap-align: start;
+	}
+
+	.bs-panel {
+		position: relative;
+		z-index: 1;
+		height: 430px; /* the FULL detent */
+		padding: 12px 22px 24px;
+		box-sizing: border-box;
+		background: #141a2b;
+		border-radius: 26px 26px 0 0;
+		border-top: 1px solid rgba(255, 255, 255, 0.12);
+		box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.5);
+		color: #e8eefc;
+	}
+	.bs-grip {
+		width: 44px;
+		height: 5px;
+		margin: 6px auto 18px;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.32);
+	}
+	.bs-panel h4 {
+		margin: 0 0 16px;
+		font-size: 1.35rem;
+		font-weight: 700;
+	}
+	.bs-share {
+		display: flex;
+		gap: 14px;
+		margin-bottom: 18px;
+	}
+	.bs-app-icon {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 7px;
+		font-size: 0.7rem;
+		color: #aab6cf;
+	}
+	.bs-app-icon b {
+		display: grid;
+		place-items: center;
+		width: 48px;
+		height: 48px;
+		border-radius: 14px;
+		font-size: 1.25rem;
+		color: #05070d;
+		background: linear-gradient(
+			155deg,
+			hsl(calc(var(--i) * 60) 80% 64%),
+			hsl(calc(var(--i) * 60 + 28) 72% 50%)
+		);
+	}
+	.bs-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.bs-list li {
+		padding: 15px 6px;
+		font-size: 1.05rem;
+		border-top: 1px solid rgba(255, 255, 255, 0.08);
+	}
+</style>

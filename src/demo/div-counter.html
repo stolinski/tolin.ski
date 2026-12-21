@@ -1,0 +1,50 @@
+<div class="counter"></div>
+
+<style>
+	body {
+		margin: 0;
+		min-height: 100vh;
+		display: grid;
+		place-items: center;
+		background: #0b1020;
+		font-family: system-ui, sans-serif;
+	}
+
+	/* Animated counter: an @property <integer> animated by keyframes, printed
+	   with counter(). Pure CSS, no timer. */
+	@property --count {
+		syntax: '<integer>';
+		initial-value: 0;
+		inherits: false;
+	}
+	.counter {
+		counter-reset: count var(--count);
+		/* Loops up → hold → down → hold, forever. The holds at each end are the
+		   pause between counting in and back out. 8s round trip. */
+		animation: count-loop 8s ease-in-out infinite both;
+		font-size: 4.5rem;
+		font-weight: 800;
+		font-variant-numeric: tabular-nums;
+		color: #f8fafc;
+	}
+	.counter::after {
+		content: counter(count);
+	}
+	@keyframes count-loop {
+		0% {
+			--count: 0;
+		}
+		37.5% {
+			--count: 1000000;
+		} /* counted up */
+		50% {
+			--count: 1000000;
+		} /* hold at the top */
+		87.5% {
+			--count: 0;
+		} /* counted back down */
+		100% {
+			--count: 0;
+		} /* hold at the bottom */
+	}
+</style>

@@ -14,12 +14,24 @@
 	} = $props();
 
 	const iframeTitle = $derived(title ?? `${formatDemoTitle(path)} live demo`);
+
+	function fitToContent(frame: HTMLIFrameElement) {
+		const fit = () => {
+			const contentHeight = frame.contentDocument?.documentElement.scrollHeight;
+			if (contentHeight && contentHeight > frame.clientHeight) {
+				frame.style.height = `${contentHeight}px`;
+			}
+		};
+		if (frame.contentDocument?.readyState === 'complete') fit();
+		frame.addEventListener('load', fit);
+		return () => frame.removeEventListener('load', fit);
+	}
 </script>
 
 <div class="demo stack">
 	{#if raw}
 		<div class="demo-preview">
-			<iframe class="demo-frame" srcdoc={raw} title={iframeTitle} loading="lazy"></iframe>
+			<iframe class="demo-frame" srcdoc={raw} title={iframeTitle} loading="lazy" {@attach fitToContent}></iframe>
 		</div>
 	{/if}
 	{#if code}

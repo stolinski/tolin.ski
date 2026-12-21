@@ -1,0 +1,67 @@
+<div class="siblings">
+	<div class="sib"></div>
+	<div class="sib"></div>
+	<div class="sib"></div>
+	<div class="sib"></div>
+	<div class="sib"></div>
+	<div class="sib"></div>
+	<div class="sib"></div>
+	<div class="sib"></div>
+	<div class="sib"></div>
+	<div class="sib"></div>
+	<div class="sib"></div>
+	<div class="sib"></div>
+</div>
+
+<style>
+	body {
+		margin: 0;
+		min-height: 100vh;
+		display: grid;
+		place-items: center;
+		font-family: system-ui, sans-serif;
+	}
+
+	/* sibling-index(): every bar derives its height, hue, and delay from its
+	   own index — no inline --i, no JS. Chrome 138+ / Safari 26.2. */
+	.siblings {
+		display: flex;
+		align-items: flex-end;
+		gap: 8px;
+		height: 340px;
+	}
+	.sib {
+		width: min(36px, 6vw);
+		height: calc(sibling-index() * 26px);
+		border-radius: 10px 10px 4px 4px;
+		background: hsl(calc(sibling-index() * 26) 85% 62%);
+		transform-origin: bottom; /* grow/shrink from the baseline */
+		/* Loops in → hold → out → hold, forever, each bar staggered off its own
+		   index so it ripples. scaleY animates, not height, so the keyframes
+		   stay index-free. */
+		animation: sib-pulse 4s ease-in-out infinite both;
+		animation-delay: calc(sibling-index() * 70ms);
+	}
+	@keyframes sib-pulse {
+		0% {
+			transform: scaleY(0);
+			opacity: 0;
+		}
+		25% {
+			transform: scaleY(1);
+			opacity: 1;
+		} /* risen */
+		50% {
+			transform: scaleY(1);
+			opacity: 1;
+		} /* hold up */
+		75% {
+			transform: scaleY(0);
+			opacity: 0;
+		} /* fallen */
+		100% {
+			transform: scaleY(0);
+			opacity: 0;
+		} /* hold down */
+	}
+</style>

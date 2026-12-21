@@ -1,0 +1,73 @@
+<button class="menu-btn" popovertarget="profileMenu">Open menu ⌄</button>
+
+<menu id="profileMenu" class="menu-pop" popover>
+	<li>Profile</li>
+	<li>Settings</li>
+	<li class="menu-sep">Sign out</li>
+</menu>
+
+<style>
+	body {
+		margin: 0;
+		min-height: 100vh;
+		display: grid;
+		place-items: center;
+		/* park the button near the bottom so there's no room below —
+		   watch the menu FLIP to open above. that's position-try-fallbacks. */
+		align-items: end;
+		padding-bottom: 24px;
+		box-sizing: border-box;
+		font-family: system-ui, sans-serif;
+	}
+
+	/* Anchor positioning (the Floating UI job): the menu is tied to the button
+	   with `position-anchor` and flips sides via `position-try-fallbacks` when
+	   it would run off-screen. The popover attribute handles open / close /
+	   light-dismiss. 100% CSS, zero positioning JS. */
+	.menu-btn {
+		anchor-name: --menu-btn;
+		padding: 12px 18px;
+		border: none;
+		border-radius: 12px;
+		background: #22d3ee;
+		color: #04111b;
+		font-size: 1.05rem;
+		font-weight: 700;
+		cursor: pointer;
+		box-shadow: 0 8px 24px rgba(34, 211, 238, 0.35);
+	}
+
+	.menu-pop {
+		/* anchored to the button — no JS measures or positions this */
+		position-anchor: --menu-btn;
+		inset: auto; /* clear the popover UA default so position-area wins */
+		position-area: block-end span-inline-end; /* below, left-aligned */
+		position-try-fallbacks:
+			flip-block,
+			flip-inline,
+			flip-block flip-inline;
+		margin: 8px 0;
+
+		width: 184px;
+		padding: 8px;
+		list-style: none;
+		border-radius: 14px;
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		background: #151b2d;
+		box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+		color: #e8eefc;
+	}
+	.menu-pop li {
+		padding: 11px 14px;
+		border-radius: 9px;
+		font-size: 1.05rem;
+	}
+	.menu-pop li:hover {
+		background: rgba(255, 255, 255, 0.08);
+	}
+	.menu-sep {
+		margin-top: 6px;
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
+		color: #fca5a5;
+	}
+</style>

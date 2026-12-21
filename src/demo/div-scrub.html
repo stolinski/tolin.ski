@@ -1,0 +1,76 @@
+<div class="scrubber">
+	<div class="scrub-card" style="--i: 1">1</div>
+	<div class="scrub-card" style="--i: 2">2</div>
+	<div class="scrub-card" style="--i: 3">3</div>
+	<div class="scrub-card" style="--i: 4">4</div>
+	<div class="scrub-card" style="--i: 5">5</div>
+	<div class="scrub-card" style="--i: 6">6</div>
+	<div class="scrub-card" style="--i: 7">7</div>
+</div>
+
+<style>
+	body {
+		margin: 0;
+		min-height: 100vh;
+		display: grid;
+		place-items: center;
+		font-family: system-ui, sans-serif;
+	}
+
+	/* Scroll-scrub gallery: each card animates off its own position in the
+	   scroller via animation-timeline: view(). Zero JS. */
+	.scrubber {
+		display: flex;
+		gap: 30px;
+		width: min(820px, 96vw);
+		padding-inline: calc(
+			50% - 110px
+		); /* lets the first & last card reach center */
+		padding-block: 40px;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		perspective: 1400px;
+		scrollbar-width: none;
+	}
+	.scrubber::-webkit-scrollbar {
+		display: none;
+	}
+
+	.scrub-card {
+		flex: 0 0 220px;
+		aspect-ratio: 3 / 4;
+		display: grid;
+		place-items: center;
+		scroll-snap-align: center;
+		border-radius: 22px;
+		font-size: 3.6rem;
+		font-weight: 800;
+		color: #04111b;
+		background: linear-gradient(
+			155deg,
+			hsl(calc(var(--i) * 42) 85% 66%),
+			hsl(calc(var(--i) * 42 + 30) 80% 52%)
+		);
+
+		animation: scrub linear both;
+		animation-timeline: view(inline);
+	}
+
+	@keyframes scrub {
+		0% {
+			scale: 0.6;
+			opacity: 0.3;
+			rotate: y -42deg;
+		}
+		50% {
+			scale: 1;
+			opacity: 1;
+			rotate: y 0deg;
+		}
+		100% {
+			scale: 0.6;
+			opacity: 0.3;
+			rotate: y 42deg;
+		}
+	}
+</style>
