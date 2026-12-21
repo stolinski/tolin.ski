@@ -174,6 +174,10 @@ export function toIsoDate(dateStr: string): string {
 	return parsed.toISOString().slice(0, 10);
 }
 
+export function toIsoDateTime(dateStr: string): string {
+	return `${toIsoDate(dateStr)}T00:00:00Z`;
+}
+
 export function formatReadableDate(dateStr: string): string {
 	const iso = toIsoDate(dateStr);
 	const [year, month, day] = iso.split('-').map(Number);

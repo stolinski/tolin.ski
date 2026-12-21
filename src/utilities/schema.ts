@@ -1,6 +1,6 @@
 import { SITE_URL, settings } from '$settings';
 import type { BreadcrumbItem, Post, YoutubeVideo } from '$types/types';
-import { formatDisplayLabel, toIsoDate } from './seo';
+import { formatDisplayLabel, toIsoDate, toIsoDateTime } from './seo';
 
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -67,7 +67,7 @@ function buildVideoNodes(
 		thumbnailUrl: `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`,
 		embedUrl: `https://www.youtube.com/embed/${video.id}`,
 		contentUrl: `https://www.youtube.com/watch?v=${video.id}`,
-		uploadDate: toIsoDate(uploadDate),
+		uploadDate: toIsoDateTime(uploadDate),
 		author: { '@id': PERSON_ID },
 	}));
 }
