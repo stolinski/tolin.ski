@@ -1,0 +1,72 @@
+:root {
+  color-scheme: dark;
+  background: #101012;
+  color: #faf9f5;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  max-width: 27rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 2rem;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 1.15rem 0 1.5rem;
+  font-size: clamp(2rem, 9vw, 2.45rem);
+  line-height: 1.2;
+  letter-spacing: -.05em;
+  font-weight: 820;
+}
+
+svg { width: 1.1em; }
+
+ul {
+  display: grid;
+  gap: 1.25rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+li {
+  background: #242427;
+  border-radius: 1.4rem;
+  display: grid;
+  grid-template-columns: clamp(4rem, 22vw, 5.5rem) 1fr;
+  grid-template-rows: 1fr auto auto;
+  column-gap: 1.15rem;
+  padding: 1.125rem;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  border-radius: .6rem;
+  grid-row: span 2;
+}
+
+h2 {
+  align-self: end;
+  margin: 0;
+  font-size: clamp(1.5rem, 7vw, 2rem);
+  letter-spacing: -.035em;
+  line-height: 1.14;
+}
+
+span {
+  margin: .32rem 0 .7rem;
+  font: 600 1rem/1.4 ui-monospace, monospace;
+  color: #c5c5cd;
+}
+
+audio {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  margin-top: .95rem;
+  height: 2.5rem;
+}

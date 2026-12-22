@@ -1,0 +1,8 @@
+{
+  "tryIt": "Play Boom bap, pause it, then let House play to the end.",
+  "comparison": {
+    "label": ":playing",
+    "off": "li { outline: none !important; }"
+  },
+  "prompt": "Could CSS :playing replace any of our JS?\n\nLook for audio or video players that track playback just to update styles. Link to the code and explain what can go. No edits yet.\n\nFollow play, pause and ended handlers to the styles they control. Check audio previews, video cards and shared players. Separate visual feedback from controls, analytics and accessibility updates.\n\nFor each candidate, show which element matches :playing and whether :has() could reach the item we want to style. If one shared player serves several tracks, explain where the app still needs to track the active item.\n\nFlag anything that could break when switching tracks or playing two clips at once. If every handler has another job, explain what should stay."
+}

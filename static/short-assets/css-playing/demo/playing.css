@@ -1,0 +1,1 @@
+li:has(audio:playing) { outline: 4px solid gold; }
