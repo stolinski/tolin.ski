@@ -1,0 +1,8 @@
+{
+  "tryIt": "Open the three dots next to House, then try Boom bap.",
+  "comparison": {
+    "label": "flip-block",
+    "off": "[popover] { position-try-fallbacks: none; }"
+  },
+  "prompt": "Where could CSS anchor positioning help us?\n\nFind menus or popovers that get clipped or use JS to flip. Which could use position-try: flip-block and why? Link to the code. No edits yet.\n\nTrace each menu back to its trigger. Look for popovertarget, measurements with getBoundingClientRect() and code that switches the menu above or below a button.\n\nFor each good fit, identify the anchor and starting position. Check whether a named anchor is needed and whether a clipping ancestor would still hide the menu. Separate placement code from focus, dismissal and keyboard controls.\n\nExplain how to check both ends of the screen, large text and the fallback. Point out menus that should stay centered or still need JavaScript."
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <path fill="#c1ef65" d="M0 0h128v128H0z"/>
+  <g fill="#073d2c" transform="rotate(-22 64 64)">
+    <path id="leaf" d="M68 69Q47 1 98-19q4 42-30 88M66 72Q110 4 149 36q-28 21-83 36M66 72q69-19 84 17-46 11-84-17M65 71q58 14 55 59-27-3-55-59M64 70q42 66-5 87-10-53 5-87"/>
+    <use href="#leaf" transform="rotate(180 66 70)"/>
+    <circle cx="66" cy="70" r="13" fill="#fffccb"/>
+    <circle cx="66" cy="70" r="5"/>
+  </g>
+</svg>

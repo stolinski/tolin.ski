@@ -1,0 +1,115 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.2 system-ui, sans-serif;
+  background: #111113;
+  color: #faf9f5;
+  --accent: #c1ef65;
+}
+
+body {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 1.25rem;
+}
+
+h1 {
+  display: flex;
+  gap: .68rem;
+  align-items: center;
+  margin: 0;
+  padding-block: 1.5rem 1rem;
+  font-size: clamp(2rem, 9.4vw, 2.5rem);
+  line-height: 1.16;
+  letter-spacing: -.045em;
+  font-weight: 820;
+}
+
+h1 svg { color: var(--accent); width: 1.12em; }
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  display: grid;
+  grid-template-columns: clamp(4rem, 25vw, 6.5rem) 1fr auto;
+  align-items: center;
+  min-height: clamp(8rem, 27.5svh, 12.5rem);
+  gap: clamp(.65rem, 4vw, 1.15rem);
+  border-bottom: 1px solid #353539;
+}
+
+img { width: 100%; height: auto; border-radius: .75rem; }
+
+h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 6.6vw, 1.85rem);
+  font-weight: 710;
+  letter-spacing: -.032em;
+}
+
+small {
+  display: block;
+  margin-top: .5rem;
+  font-size: clamp(1rem, 4.25vw, 1.14rem);
+  color: #b7b5bd;
+  font-weight: 530;
+  letter-spacing: .012em;
+}
+
+button {
+  display: grid;
+  place-items: center;
+  background: #303033;
+  color: inherit;
+  padding: 0;
+  width: clamp(2.875rem, 15vw, 3.875rem);
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button svg { width: 57%; }
+li:has(:popover-open) button { background: var(--accent); color: #17171a; }
+button:focus-visible { outline: .18rem solid white; outline-offset: .22rem; }
+
+[popover] {
+  background: #faf9f4;
+  color: #19191e;
+  padding: .4rem 1.12rem;
+  border: none;
+  border-radius: 1.25rem;
+  box-shadow: 0 .5rem 2rem #0008;
+  box-sizing: border-box;
+  width: min(15.5rem, 85vw);
+  max-height: min(21rem, 65svh);
+  overflow: auto;
+}
+
+a {
+  display: flex;
+  gap: .8rem;
+  align-items: center;
+  min-height: 4.25rem;
+  font-weight: 640;
+  font-size: 1.44rem;
+  text-decoration: none;
+  color: inherit;
+  letter-spacing: -.024em;
+}
+
+a + a { border-top: 1px solid #cecdd1; }
+a svg { width: 1.23em; flex: none; }
+a:is(:focus-visible, :hover) { text-decoration: underline; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [popover]:popover-open { animation: show 150ms cubic-bezier(.17, .82, .3, 1); }
+}
+
+@keyframes show {
+  from { opacity: 0; scale: .94; }
+}

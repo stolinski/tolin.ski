@@ -1,0 +1,8 @@
+@supports (inset: anchor(bottom) anchor(right) auto auto) and (position-try: flip-block) {
+  [popover] {
+    margin: 8px 0;
+    position-anchor: auto;
+    inset: anchor(bottom) anchor(right) auto auto;
+    position-try: flip-block;
+  }
+}

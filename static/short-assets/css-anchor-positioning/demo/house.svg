@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <path fill="#9994ff" d="M0 0h128v128H0z"/>
+  <defs>
+    <linearGradient id="edge" x2=".83" y2=".6">
+      <stop stop-color="#f5e7ff"/><stop offset=".41" stop-color="#5f4dff"/><stop offset=".78" stop-color="#21198e"/><stop offset="1" stop-color="#181154"/>
+    </linearGradient>
+    <ellipse id="ring" rx="49" ry="21" fill="none" stroke="url(#edge)" stroke-width="11"/>
+  </defs>
+  <g transform="translate(64 64) rotate(-33)">
+    <use href="#ring" y="49"/><use href="#ring" y="35"/><use href="#ring" y="21"/><use href="#ring" y="7"/>
+    <use href="#ring" y="-7"/><use href="#ring" y="-21"/><use href="#ring" y="-35"/><use href="#ring" y="-49"/>
+  </g>
+</svg>
