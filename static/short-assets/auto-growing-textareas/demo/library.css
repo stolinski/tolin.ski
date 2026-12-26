@@ -1,0 +1,121 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.25 system-ui, sans-serif;
+  color: #faf9f5;
+  background: #111113;
+  --accent: #c1ef65;
+  --secondary: #b8b7be;
+  --ink: #17191a;
+  --paper: #f7f7ee;
+  --edge: #363638;
+  --space: 1.375rem;
+}
+
+body {
+  margin: auto;
+  max-width: 28rem;
+  padding: 0 var(--space) var(--space);
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: 0;
+  padding-block: 1.25rem 1rem;
+  font-size: clamp(1.75rem, 9.4vw, 2.4rem);
+  font-weight: 820;
+  line-height: 2.75rem;
+  letter-spacing: -.045em;
+}
+
+h1 svg { width: 1.1em; color: var(--accent); }
+
+h2 {
+  display: grid;
+  grid-template-columns: min(30vw, 6.875rem) 1fr;
+  gap: .375rem 1.25rem;
+  align-items: end;
+  margin: 0;
+  padding-block: 1.3125rem;
+  border-block: 1px solid var(--edge);
+  font-size: 2.125rem;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+h2 img {
+  grid-row: 1 / 3;
+  width: 100%;
+  height: auto;
+  border-radius: .875rem;
+}
+
+small {
+  font-size: 1.2rem;
+  letter-spacing: 0;
+  font-weight: 520;
+  align-self: start;
+  color: var(--secondary);
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .625rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+label { font-size: 1.55rem; font-weight: 680; letter-spacing: -.025em; }
+
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  min-height: 2.75rem;
+  width: 5.75rem;
+  font: 610 1.125rem system-ui, sans-serif;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+button svg { width: 1.2em; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.paper {
+  grid-column: 1 / -1;
+  min-width: 0;
+  background: var(--paper);
+  border-radius: 1.125rem;
+  padding: .875rem 1.125rem;
+}
+
+textarea {
+  display: block;
+  background: var(--paper);
+  color: var(--ink);
+  caret-color: #376308;
+  font: 540 1.5rem/1.5 system-ui, sans-serif;
+  letter-spacing: -.018em;
+}
+
+.paper:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+textarea:focus { outline: none; }
+
+figure { margin: 1.75rem 0 0; }
+figure img { display: block; width: 100%; height: auto; }
+
+figcaption {
+  margin-top: .75rem;
+  display: flex;
+  justify-content: space-between;
+  color: var(--secondary);
+  font-size: 1rem;
+  font-weight: 540;
+  font-variant-numeric: tabular-nums;
+}

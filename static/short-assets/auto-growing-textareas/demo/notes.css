@@ -1,0 +1,12 @@
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  field-sizing: content;
+  min-height: 2lh;
+  max-height: 6lh;
+  overflow: auto;
+  resize: vertical;
+  padding: 0;
+  border: 0;
+}

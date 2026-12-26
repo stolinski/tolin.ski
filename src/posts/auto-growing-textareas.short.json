@@ -1,0 +1,8 @@
+{
+  "tryIt": "Paste nine lines into Loop notes, then hit Reset to watch the field shrink.",
+  "comparison": {
+    "label": "field-sizing: content",
+    "off": "textarea { field-sizing: fixed; }"
+  },
+  "prompt": "Where in our app would field-sizing: content help?\n\nFind fields that resize with JS or scroll too soon. Which would you change and why? Link to the code. No edits yet.\n\nCheck shared form components and the screens that use them. Look for scripts that measure text or copy scrollHeight into a field’s height. Check whether they also manage scrolling, focus or validation.\n\nRank the strongest candidates. For each one, explain what would get easier for users or which code we could remove. Flag any risk to the layout on small screens and suggest a way to test it.\n\nCall out places where a fixed size serves a purpose, like keeping a Send button in reach. If nothing is worth changing, say so."
+}
