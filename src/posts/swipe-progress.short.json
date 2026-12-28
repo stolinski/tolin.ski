@@ -1,0 +1,8 @@
+{
+  "tryIt": "Swipe from Boom bap to House and back, pausing on Jungle in both directions.",
+  "comparison": {
+    "label": "scroll(x)",
+    "off": "section .rail { display: none !important; }"
+  },
+  "prompt": "Where could CSS scroll() replace JS?\n\nFind progress bars or animations driven by scroll events. Link to the code and explain which to change or keep and why. No edits yet.\n\nLook for scroll listeners that read scrollLeft or scrollTop and update a transform, width or opacity. Trace each effect to its actual scroll container.\n\nFor each candidate, check whether animation-timeline: scroll() can see the right scroller and axis. If the bar sits outside the scroller, explain whether a named timeline would be a better fit.\n\nSeparate purely visual updates from loading data, announcing the current slide or recording analytics. Explain how to test the start, middle and end in both directions, including reduced motion. If the listener still has a job, say which part should stay. If nothing fits, say so."
+}

@@ -1,0 +1,30 @@
+.rail { display: none; }
+
+@supports (animation-timeline: scroll(x)) {
+  @media (prefers-reduced-motion: no-preference) {
+    section:has(li + li) .rail {
+      display: block;
+      position: sticky;
+      left: 2.75rem;
+      margin: 1.5rem 2.75rem 0;
+      height: 1.5rem;
+      border-radius: 1.5rem;
+      background: #414146;
+    }
+
+    .rail div {
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent);
+      transform-origin: left;
+      transform: scaleX(0);
+      animation: bar auto linear both;
+      animation-timeline: scroll(x);
+    }
+  }
+}
+
+@keyframes bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
