@@ -1,0 +1,4 @@
+{
+  "tryIt": "Follow the Returns link twice, then click the Returns summary.",
+  "prompt": "Where could HTML links open our accordions?\n\nFind answers buried in <details> or JS that opens panels from a URL. Link to the best candidates and explain why. No edits yet.\n\nCheck help pages, settings and FAQs for answers people might want to share. Look for hashchange listeners and links that land on a closed panel but leave the answer hidden.\n\nFor each good fit, link to the source and target. Identify a stable fragment ID on content inside the panel. Check that the answer exists in the document while collapsed. Flag cases that load content on demand or need more than native disclosure behavior.\n\nExplain how to test a fresh URL, a repeated link and keyboard access. Keep any existing rules about which panels can open together."
+}
