@@ -1,0 +1,8 @@
+{
+  "tryIt": "Open `In stock` and watch Hats get a head start on the other three rows.",
+  "comparison": {
+    "label": "Stagger the rows",
+    "off": ".stock[open] > ul > li { animation-delay: 0s !important; }"
+  },
+  "prompt": "Where could we add staggered animations with CSS sibling-index()?\n\nFind lists or cards that appear all at once. Link to the code and explain where a stagger helps or hurts. No edits yet.\n\nWalk through the app looking for moments when a group of items first appears. Think onboarding steps, cards revealed by a choice or a short list that opens on demand.\n\nWhich groups have an order worth showing? For each pick, link to the component and describe what triggers the reveal, what the eye should follow and why seeing everything at once might be better. Rank the strongest ideas. If nothing benefits, say so.\n\nCheck that the items are siblings in the order people see them. Watch for hidden rows, long lists and updates that could replay the effect on every keystroke.\n\nSuggest how to test the best idea with a keyboard and reduced motion. Keep controls usable right away and content visible without animation support. Wait for my OK before changing anything."
+}

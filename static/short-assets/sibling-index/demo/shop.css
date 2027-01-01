@@ -1,0 +1,64 @@
+:root {
+  color-scheme: dark;
+  background: #15131a;
+  color: #fffaf1;
+  font: 700 100%/1 system-ui, sans-serif;
+}
+
+body {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: min(38svh, 16.25rem);
+  object-fit: cover;
+}
+
+.stock {
+  max-width: 19rem;
+  margin: 0 auto;
+  padding: 0 1rem 1rem;
+}
+
+summary {
+  font-size: 2.25rem;
+  letter-spacing: -.035em;
+  cursor: pointer;
+  line-height: 1.25;
+  padding-block: 1.09375rem;
+}
+
+summary::marker {
+  color: #d1c3ff;
+}
+
+ul {
+  display: grid;
+  gap: .5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: 1rem 1.25rem;
+  background: #e4fc87;
+  color: #191722;
+  border-radius: .6rem;
+  font-size: 2rem;
+  line-height: 1.125;
+  letter-spacing: -.025em;
+}
+
+span {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
